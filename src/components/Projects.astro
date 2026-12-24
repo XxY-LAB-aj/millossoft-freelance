@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import { projects } from '../data/projects';
+import Icon from './Icon.astro';
+---
+<section id="proyectos" class="band on-night">
+  <div class="wrap">
+    <h2>Esto ya lo hemos construido</h2>
+    <div class="list">
+      {projects.map((p) => (
+        <article>
+          <a class="shot" href={`/proyectos/${p.slug}`} data-astro-prefetch tabindex="-1" aria-hidden="true">
+            <Image src={p.image.src} alt="" widths={[480, 800, p.image.src.width]} sizes="(max-width: 820px) 92vw, 1180px" style={`view-transition-name:${p.slug}`} />
+          </a>
+          <div class="about">
+            <h3><a href={`/proyectos/${p.slug}`} data-astro-prefetch>{p.name}</a></h3>
+            <p class="lead">{p.summary}</p>
+            <span class="text-link" aria-hidden="true">Ver el proyecto<Icon name="arrow" /></span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  h2 { max-width: 14ch; }
+  .list { display: grid; gap: clamp(4rem, 8vw, 7.5rem); margin-top: clamp(3rem, 6vw, 5rem); }
+  article { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.75rem 2rem; }
+  .shot { grid-column: 1 / -1; display: block; perspective: 1400px; }
+  .shot :global(img) { width: 100%; border-radius: var(--radius); }
+  .about { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; }
+  .about h3 { grid-column: 1 / 6; }
+  .about .lead { grid-column: 6 / 11; }
+  .about .text-link { grid-column: 11 / -1; justify-self: end; min-height: 0; color: var(--morning); white-space: nowrap; }
+  h3 a { text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; }
+  article:nth-child(even) { align-items: end; }
+  article:nth-child(even) .shot { grid-column: 5 / -1; }
+  article:nth-child(even) .about { grid-column: 1 / 5; grid-row: 1; display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  article:nth-child(even) .about > * { grid-column: 1; justify-self: start; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .shot :global(img) { transform-origin: 50% 100%; animation: stand linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
+    }
+  }
+  @keyframes stand { from { transform: rotateX(38deg) scale(0.88); } to { transform: none; } }
+  @media (hover: hover) and (pointer: fine) {
+    article:hover .text-link :global(svg) { transform: translateX(4px); }
+  }
+  @media (max-width: 820px) {
+    article { grid-template-columns: minmax(0, 1fr); }
+    article .about, article:nth-child(even) .about { grid-column: 1; grid-row: auto; display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    article:nth-child(n) .shot { grid-column: 1 / -1; }
+    .about > *, .about h3, .about .lead, .about .text-link { grid-column: 1; justify-self: start; }
+  }
+</style>
