@@ -19,7 +19,7 @@
 5. **Contacto**: WhatsApp siempre visible y formulario corto.
 
 ## Restricciones
-- Español. React + TypeScript (elección mía, como el portafolio existente); 3D con Three.js.
+- Español. Astro con React (elección del cliente); TypeScript; 3D con Three.js.
 - Imagen fija en lugar del 3D sin WebGL, con ahorro de datos o movimiento reducido.
 - Animación según las skills de Emil Kowalski; revisión visual con Impeccable.
 - Nano Banana solo para ilustraciones; necesita clave de Google. La web funciona sin ellas.
