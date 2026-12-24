@@ -1,13 +1,12 @@
 import type { ImageMetadata } from 'astro';
-import bankflow from '../assets/bankflow.webp';
 import maxihabana from '../assets/maxihabana.webp';
+import salon from '../assets/salon.webp';
 import voypati from '../assets/voypati.webp';
 
 export type Project = {
   slug: string;
   name: string;
   year: string;
-  kind: 'proyecto' | 'demo';
   summary: string;
   image: { src: ImageMetadata; alt: string };
   /** Quién lo hizo y dónde: nada de presentar trabajo ajeno como encargo de Millossoft. */
@@ -17,16 +16,35 @@ export type Project = {
   solution: string;
   features: string[];
   stack: string[];
-  url: string;
+  /** Sin enlace público, la página no muestra el botón. */
+  url?: string;
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'maxihabana',
+    tone: '#bde3dd',
+    name: 'MaxiHabana',
+    year: '2026',
+    summary: 'Supermercado en línea para La Habana, con entrega según provincia y municipio.',
+    image: { src: maxihabana, alt: 'Catálogo de MaxiHabana con filtros por departamento y precio' },
+    credit: 'Andy Torres, desarrollo full stack, en Jade Technology Group.',
+    problem: 'Alguien con una conexión lenta tenía que encontrar lo que busca, saber si llega a su municipio y pagar sin perderse.',
+    solution: 'La ubicación decide desde el principio qué se muestra, y cada vista se construye para pesar lo menos posible.',
+    features: [
+      'Búsqueda, categorías, destacados y ofertas',
+      'Disponibilidad y entrega por provincia y municipio',
+      'Carrito persistente y pago',
+      'Cuentas de usuario con seguimiento de pedidos',
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'Nest.js', 'Tailwind CSS'],
+    url: 'https://www.maxihabana.com/',
+  },
   {
     slug: 'voypati',
     tone: '#f2845c',
     name: 'Voy Pa Ti',
     year: '2026',
-    kind: 'proyecto',
     summary: 'Tienda en línea, taxi y envíos en una sola plataforma, con paneles internos y apps móviles.',
     image: { src: voypati, alt: 'Ilustración de un taxi de Voy Pa Ti junto a una calle de tiendas y un mapa de entregas' },
     credit: 'Andy Torres, desarrollo full stack y despliegue, dentro del equipo de Voy Pa Ti.',
@@ -43,39 +61,23 @@ export const projects: Project[] = [
     url: 'https://voypati.com/',
   },
   {
-    slug: 'maxihabana',
-    tone: '#bde3dd',
-    name: 'MaxiHabana',
-    year: '2026',
-    kind: 'proyecto',
-    summary: 'Supermercado en línea para La Habana, con entrega según provincia y municipio.',
-    image: { src: maxihabana, alt: 'Catálogo de MaxiHabana con filtros por departamento y precio' },
-    credit: 'Andy Torres, desarrollo full stack, en Jade Technology Group.',
-    problem: 'Alguien con una conexión lenta tenía que encontrar lo que busca, saber si llega a su municipio y pagar sin perderse.',
-    solution: 'La ubicación decide desde el principio qué se muestra, y cada vista se construye para pesar lo menos posible.',
-    features: [
-      'Búsqueda, categorías, destacados y ofertas',
-      'Disponibilidad y entrega por provincia y municipio',
-      'Carrito persistente y pago',
-      'Cuentas de usuario con seguimiento de pedidos',
-    ],
-    stack: ['Next.js', 'React', 'TypeScript', 'Nest.js', 'Tailwind CSS'],
-    url: 'https://www.maxihabana.com/',
-  },
-  {
-    slug: 'bankflow',
-    tone: '#7cc4de',
-    name: 'BankFlow',
+    slug: 'salon-ryal',
+    tone: '#f9d35b',
+    name: 'RYAL Salón de Belleza',
     year: '2025',
-    kind: 'demo',
-    summary: 'Simulador de banca: cuentas, ingresos, retiros e historial por usuario.',
-    image: { src: bankflow, alt: 'Resumen de BankFlow con saldos por moneda y lista de cuentas de prueba' },
-    credit: 'Andy Torres, desarrollo completo. Es una prueba técnica con datos ficticios, no un encargo.',
-    problem: 'Practicar lo delicado del dinero: qué pasa si una operación falla a mitad de camino y cómo se le explica al usuario.',
-    solution: 'Cada operación conoce su propio estado y sus errores, y la pantalla siempre dice qué ha ocurrido.',
-    features: ['Apertura de cuentas', 'Ingresos y retiros con validación inmediata', 'Historial por usuario'],
-    stack: ['React', 'TypeScript', 'Tailwind CSS'],
-    url: 'https://prueba-tecnica-frontend-simulacion.vercel.app/',
+    summary: 'Web de un salón con reserva de citas y panel para llevar servicios, productos, equipo y promociones.',
+    image: { src: salon, alt: 'Portada de RYAL Salón de Belleza con botones para reservar cita y ver trabajos' },
+    credit: 'Andy Torres, desarrollo full stack.',
+    problem: 'Un salón necesita que sus clientes vean qué horas quedan libres y reserven solos, sin que dos personas acaben en el mismo turno.',
+    solution: 'La web solo ofrece las horas disponibles de cada servicio, calcula cuándo termina la cita según su duración y no deja reservar en el pasado.',
+    features: [
+      'Reserva de citas con horas disponibles',
+      'Servicios, productos, promociones y galería de trabajos',
+      'Reseñas de clientes',
+      'Registro e inicio de sesión',
+      'Panel para gestionar citas, usuarios, trabajadores y contenido',
+    ],
+    stack: ['React', 'Django', 'Tailwind CSS'],
   },
 ];
 

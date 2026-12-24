@@ -11,7 +11,7 @@ test('slugs are unique and findable; unknown ones are not', () => {
 });
 
 test('every external link is https', () => {
-  const urls = [...projects.map((p) => p.url), ...team.flatMap((m) => m.links.map((l) => l.href))];
+  const urls = [...projects.flatMap((p) => p.url ?? []), ...team.flatMap((m) => m.links.map((l) => l.href))];
   urls.forEach((u) => expect(u).toMatch(/^https:\/\//));
 });
 

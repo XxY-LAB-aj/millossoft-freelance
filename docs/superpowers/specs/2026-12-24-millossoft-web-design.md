@@ -13,7 +13,7 @@
 
 ## Página
 1. **Portada + recorrido 3D**: POS → ERP → CRM → Web.
-2. **Proyectos**: destacados en grande, página propia (problema, solución, rol real, enlace). BankFlow aparte, como demo (prueba técnica).
+2. **Proyectos**: destacados en grande, página propia (problema, solución, rol real, enlace).
 3. **Equipo**: foto, especialidad, enlaces. Datos en un solo archivo.
 4. **Cómo trabajamos**: de la primera llamada al soporte.
 5. **Contacto**: WhatsApp siempre visible y formulario corto.

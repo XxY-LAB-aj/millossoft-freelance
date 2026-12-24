@@ -70,7 +70,7 @@ const checks = {
   async 'todos los enlaces internos llevan a algún sitio'() {
     const { page, close } = await open('/', { reducedMotion: 'reduce' });
     const seen = new Set();
-    for (const path of ['/', '/proyectos/voypati', '/proyectos/maxihabana', '/proyectos/bankflow']) {
+    for (const path of ['/', '/proyectos/voypati', '/proyectos/maxihabana', '/proyectos/salon-ryal']) {
       await page.goto(url + path);
       for (const h of await page.$$eval('a[href^="/"], a[href^="#"]', (as) => as.map((a) => a.href))) seen.add(h);
     }
@@ -86,7 +86,7 @@ const checks = {
 for (const width of [360, 768, 1024, 1920]) {
   checks[`a ${width}px nada se desborda ni se tapa`] = async () => {
     const { page, close } = await open('/', { viewport: { width, height: width === 360 ? 640 : 900 }, reducedMotion: 'reduce' });
-    for (const path of ['/', '/proyectos/voypati']) {
+    for (const path of ['/', '/proyectos/voypati', '/proyectos/salon-ryal']) {
       await page.goto(url + path);
       const wide = await page.evaluate(() => [...document.querySelectorAll('main *, header *, footer *')].filter((e) => !e.closest('.stage, .sr, svg') && getComputedStyle(e).position !== 'absolute' && e.getBoundingClientRect().right > innerWidth + 1).map((e) => e.className || e.tagName));
       assert.deepEqual(wide, [], path);

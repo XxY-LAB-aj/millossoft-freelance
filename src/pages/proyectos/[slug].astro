@@ -18,7 +18,7 @@ const chat = whatsappUrl(site.whatsapp, `Hola, Millossoft. He visto ${p.name} y 
         <a class="text-link" href="/#proyectos"><Icon name="back" />Todos los proyectos</a>
         <h1>{p.name}</h1>
         <p class="lead">{p.summary}</p>
-        <a class="button" href={p.url}>Visitar {p.kind === 'demo' ? 'la demo' : 'la web'}<Icon name="arrow" /></a>
+        {p.url && <a class="button" href={p.url}>Visitar la web<Icon name="arrow" /></a>}
       </div>
     </div>
     <div class="wrap shot"><Image src={p.image.src} alt={p.image.alt} widths={[480, 960, p.image.src.width]} sizes="(max-width: 1376px) 92vw, 1230px" loading="eager" style={`view-transition-name:${p.slug}`} /></div>
