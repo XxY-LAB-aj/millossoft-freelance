@@ -5,6 +5,6 @@ export const site = {
   /** POR COMPLETAR. Vacío: no se muestra. */
   email: '',
   location: 'La Habana, Cuba',
-  /** Con `true` se ven los huecos por completar. Ponlo en `false` antes de publicar. */
+  /** Con `true`, Google no la indexa y el formulario avisa de que falta el WhatsApp. Ponlo en `false` antes de publicar. */
   draft: true,
 };

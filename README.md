@@ -30,7 +30,7 @@ Abre http://localhost:4321
 
 - Pon el WhatsApp y el correo en `src/data/site.ts`. Sin WhatsApp, la web no se deja publicar.
 - Confirma los compromisos de `process.ts` y la frase "Sin intermediarios" de `src/components/Team.astro`.
-- Completa el equipo y pon `draft: false` en `src/data/site.ts`: quita los huecos y permite que Google la encuentre.
+- Pon `draft: false` en `src/data/site.ts` para que Google pueda encontrarla.
 
 ## Otros comandos
 

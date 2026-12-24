@@ -1,9 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { site } from '../data/site';
 import { team } from '../data/team';
-
-const empty = site.draft ? Math.max(0, 3 - team.length) : 0;
 ---
 <section id="equipo" class="band">
   <div class="wrap">
@@ -11,21 +8,16 @@ const empty = site.draft ? Math.max(0, 3 - team.length) : 0;
       <h2>Hablas con quien lo construye</h2>
       <p class="lead">Sin intermediarios: la persona que te contesta es la que diseña y programa tu sistema.</p>
     </div>
-    <ul>
+    <ul class:list={{ solo: team.length === 1 }}>
       {team.map((m) => (
         <li>
           <Image src={m.photo} alt={`Retrato de ${m.name}`} widths={[320, 460]} sizes="(max-width: 700px) 92vw, 30vw" />
-          <h3>{m.name}</h3>
-          <p class="role">{m.role}</p>
-          <p>{m.bio}</p>
-          <p class="links">{m.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
-        </li>
-      ))}
-      {Array.from({ length: empty }, () => (
-        <li class="empty">
-          <div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17" /><path d="M16 100c0-24 14-36 34-36s34 12 34 36z" /></svg></div>
-          <h3>Falta integrante</h3>
-          <p>Foto, nombre, especialidad y enlaces. Este hueco solo se ve en el borrador.</p>
+          <div class="who">
+            <h3>{m.name}</h3>
+            <p class="role">{m.role}</p>
+            <p>{m.bio}</p>
+            <p class="links">{m.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+          </div>
         </li>
       ))}
     </ul>
@@ -35,12 +27,17 @@ const empty = site.draft ? Math.max(0, 3 - team.length) : 0;
   #equipo { background: var(--dawn); }
   .head { display: grid; grid-template-columns: 7fr 5fr; gap: 1.5rem 2rem; align-items: end; }
   ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 3rem 2rem; margin-top: clamp(3rem, 6vw, 5rem); }
-  li { display: grid; align-content: start; gap: 0.5rem; }
-  li :global(img), .empty div { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); margin-bottom: 0.75rem; }
+  li { display: grid; align-content: start; gap: 1.25rem; }
+  .who { display: grid; align-content: start; gap: 0.5rem; }
+  li :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
   .role { font-weight: 700; }
   .links { display: flex; gap: 1.25rem; font-weight: 600; }
   .links a { padding-block: 0.5rem; }
-  .empty div { display: grid; align-items: end; justify-items: center; border: 2px dashed var(--ink); }
-  .empty svg { width: 62%; fill: #8fc7be; }
+  @media (min-width: 821px) {
+    .solo li { grid-template-columns: 5fr 7fr; align-items: end; gap: 2rem clamp(2rem, 5vw, 5rem); }
+    .solo :global(img) { max-width: 30rem; }
+    .solo h3 { font-size: clamp(2.1rem, 4vw, 3.5rem); }
+    .solo .who { gap: 1rem; font-size: 1.2rem; }
+  }
   @media (max-width: 820px) { .head { grid-template-columns: 1fr; } }
 </style>
