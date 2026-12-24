@@ -1,7 +1,9 @@
 export type ContactForm = { name: string; need: string; details: string };
 
 export function whatsappUrl(phone: string, message?: string) {
-  const base = `https://wa.me/${phone.replace(/\D/g, '')}`;
+  const digits = phone.replace(/\D/g, '');
+  if (!digits) return undefined;
+  const base = `https://wa.me/${digits}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 

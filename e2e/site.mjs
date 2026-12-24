@@ -42,6 +42,11 @@ const checks = {
     const { page, close } = await open('/', { reducedMotion: 'reduce' });
     await page.locator('#contacto').scrollIntoViewIfNeeded();
     await page.waitForFunction(() => !document.querySelector('astro-island[ssr] .form'));
+    if (await page.locator('.missing').count()) {
+      assert.equal(await page.locator('a[href*="wa.me"], a[href="mailto:"]').count(), 0, 'hay enlaces de contacto vacíos');
+      console.log('  (sin WhatsApp en site.ts: el envío del formulario no se comprueba)');
+      return close();
+    }
     const send = page.getByRole('link', { name: 'Seguir en WhatsApp' });
     await send.click();
     assert.equal(await page.locator('.error').count(), 2);

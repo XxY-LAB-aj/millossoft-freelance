@@ -1,10 +1,10 @@
 export const site = {
   name: 'Millossoft',
-  /** POR CONFIRMAR: es el teléfono público del portafolio de Andy Torres. */
+  /** POR COMPLETAR, con prefijo del país: '+53 5 000 0000'. Vacío: los botones llevan al formulario. */
   whatsapp: '',
-  /** POR CONFIRMAR: es el correo público del portafolio de Andy Torres. */
+  /** POR COMPLETAR. Vacío: no se muestra. */
   email: '',
   location: 'La Habana, Cuba',
-  /** Con `true` se ven los huecos de integrantes por completar. Ponlo en `false` antes de publicar. */
+  /** Con `true` se ven los huecos por completar. Ponlo en `false` antes de publicar. */
   draft: true,
 };

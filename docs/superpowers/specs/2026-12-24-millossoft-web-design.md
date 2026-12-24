@@ -25,7 +25,7 @@
 - Nano Banana solo para ilustraciones; necesita clave de Google. La web funciona sin ellas.
 
 ## Abierto (del cliente)
-Integrantes, WhatsApp y correo definitivos, permiso para mostrar cada proyecto, material del POS privado.
+Integrantes, WhatsApp y correo, material del POS privado. MaxiHabana y Voy Pa Ti: permiso confirmado.
 
 ## Decisiones mías
 El formulario abre WhatsApp con el mensaje escrito (sin servidor). Mientras no se confirmen integrantes, solo aparece quien ya es público en el portafolio existente.

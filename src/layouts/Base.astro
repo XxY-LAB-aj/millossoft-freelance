@@ -8,6 +8,7 @@ import { whatsappUrl } from '../lib/whatsapp';
 
 interface Props { title: string; description: string; noindex?: boolean }
 const { title, description, noindex = site.draft } = Astro.props;
+if (!site.draft && !site.whatsapp) throw new Error('Falta el WhatsApp en src/data/site.ts: sin él nadie puede escribiros.');
 const chat = whatsappUrl(site.whatsapp, 'Hola, Millossoft. Quiero hablar de un proyecto.');
 ---
 <!doctype html>
@@ -41,10 +42,14 @@ const chat = whatsappUrl(site.whatsapp, 'Hola, Millossoft. Quiero hablar de un p
       <div class="wrap">
         <Logo />
         <p>POS, ERP, CRM y webs a medida.<br />{site.location}</p>
-        <p><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={chat}>{site.whatsapp}</a></p>
+        <p>
+          {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+          {site.email && chat && <br />}
+          {chat && <a href={chat}>{site.whatsapp}</a>}
+        </p>
       </div>
     </footer>
-    <a class="chat" href={chat} data-chat><Icon name="whatsapp" /><span>WhatsApp</span></a>
+    {chat && <a class="chat" href={chat} data-chat><Icon name="whatsapp" /><span>WhatsApp</span></a>}
     <script>
       // El botón flotante sobra cuando ya se ve el formulario.
       const contact = document.querySelector('#contacto');

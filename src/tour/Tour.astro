@@ -29,7 +29,7 @@ const chat = whatsappUrl(site.whatsapp, 'Hola, Millossoft. Quiero hablar de un p
         <h1>Tu negocio, de la caja a la web</h1>
         <p class="lead">Somos Millossoft. Hacemos puntos de venta, ERP, CRM y webs a medida para que vendas y controles todo desde un mismo sitio.</p>
         <div class="actions">
-          <a class="button" href={chat}><Icon name="whatsapp" />Cuéntanos tu proyecto</a>
+          <a class="button" href={chat ?? '#contacto'}>{chat && <Icon name="whatsapp" />}Cuéntanos tu proyecto</a>
           <a class="text-link" href="#proyectos">Ver proyectos<Icon name="arrow" /></a>
         </div>
       </div>

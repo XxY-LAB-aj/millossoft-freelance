@@ -37,8 +37,14 @@ export default function ContactForm({ phone, needs }: { phone: string; needs: st
         <textarea id="c-details" rows={4} placeholder="Tengo dos tiendas y quiero saber qué queda en cada una" value={form.details} aria-invalid={!!errors.details} aria-describedby={errors.details && 'e-details'} onChange={(e) => setForm({ ...form, details: e.target.value })} />
         {errors.details && <p className="error" id="e-details">{errors.details}</p>}
       </div>
-      <a className="button" href={whatsappUrl(phone, contactMessage(form))} onClick={send}>Seguir en WhatsApp</a>
-      <p className="hint">Se abre WhatsApp con tu mensaje escrito. Lo revisas y lo envías tú.</p>
+      {phone ? (
+        <>
+          <a className="button" href={whatsappUrl(phone, contactMessage(form))} onClick={send}>Seguir en WhatsApp</a>
+          <p className="hint">Se abre WhatsApp con tu mensaje escrito. Lo revisas y lo envías tú.</p>
+        </>
+      ) : (
+        <p className="missing">Falta el WhatsApp del equipo. Al ponerlo, aquí aparece el botón para enviar. Este aviso solo se ve en el borrador.</p>
+      )}
     </form>
   );
 }
