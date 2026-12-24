@@ -38,6 +38,7 @@ export const services: Service[] = [
     title: 'Ningún cliente se queda sin respuesta',
     body: 'Cada cliente con su historial: qué pidió, qué se le prometió y a quién le toca llamarlo.',
     includes: ['Fichas e historial de clientes', 'Seguimiento de oportunidades', 'Avisos y tareas del equipo'],
+    project: 'netsy-ai',
     tone: 'light',
   },
   {

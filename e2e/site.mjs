@@ -70,7 +70,7 @@ const checks = {
   async 'todos los enlaces internos llevan a algún sitio'() {
     const { page, close } = await open('/', { reducedMotion: 'reduce' });
     const seen = new Set();
-    for (const path of ['/', '/proyectos/voypati', '/proyectos/maxihabana', '/proyectos/salon-ryal']) {
+    for (const path of ['/', '/proyectos/voypati', '/proyectos/maxihabana', '/proyectos/salon-ryal', '/proyectos/netsy-ai']) {
       await page.goto(url + path);
       for (const h of await page.$$eval('a[href^="/"], a[href^="#"]', (as) => as.map((a) => a.href))) seen.add(h);
     }

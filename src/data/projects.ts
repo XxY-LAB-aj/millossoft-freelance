@@ -1,21 +1,22 @@
 import type { ImageMetadata } from 'astro';
 import maxihabana from '../assets/maxihabana.webp';
+import netsy from '../assets/netsy.webp';
 import salon from '../assets/salon.webp';
 import voypati from '../assets/voypati.webp';
 
 export type Project = {
   slug: string;
   name: string;
-  year: string;
+  year?: string;
   summary: string;
   image: { src: ImageMetadata; alt: string };
   /** Quién lo hizo y dónde: nada de presentar trabajo ajeno como encargo de Millossoft. */
-  credit: string;
+  credit?: string;
   tone: string;
   problem: string;
   solution: string;
   features: string[];
-  stack: string[];
+  stack?: string[];
   /** Sin enlace público, la página no muestra el botón. */
   url?: string;
 };
@@ -78,6 +79,21 @@ export const projects: Project[] = [
       'Panel para gestionar citas, usuarios, trabajadores y contenido',
     ],
     stack: ['React', 'Django', 'Tailwind CSS'],
+  },
+  {
+    slug: 'netsy-ai',
+    tone: '#7cc4de',
+    name: 'Netsy AI',
+    summary: 'Inteligencia artificial que atiende a los clientes de una empresa por WhatsApp y por la web.',
+    image: { src: netsy, alt: 'Portada de Netsy AI: Automatiza ventas y atención al cliente con IA por WhatsApp y web' },
+    problem: 'A una empresa le escriben a todas horas por WhatsApp y por la web, y lo que no se contesta a tiempo se pierde.',
+    solution: 'Netsy AI responde las consultas, distingue las oportunidades de venta y puede gestionar citas o presupuestos según cómo trabaje cada negocio.',
+    features: [
+      'Respuesta a consultas por WhatsApp y web',
+      'Cualificación de oportunidades de venta',
+      'Gestión de citas y presupuestos según el negocio',
+    ],
+    url: 'https://netsy.ai/',
   },
 ];
 

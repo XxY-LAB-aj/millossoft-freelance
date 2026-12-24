@@ -26,7 +26,13 @@ const chat = whatsappUrl(site.whatsapp, `Hola, Millossoft. He visto ${p.name} y 
       <section><h2>El problema</h2><p class="lead">{p.problem}</p></section>
       <section><h2>Cómo se resolvió</h2><p class="lead">{p.solution}</p></section>
       <section><h2>Qué incluye</h2><ul>{p.features.map((f) => <li><Icon name="check" />{f}</li>)}</ul></section>
-      <section><h2>Quién lo hizo</h2><p>{p.credit}</p><p class="stack">Hecho con {p.stack.join(', ')}.</p></section>
+      {(p.credit || p.stack || site.draft) && (
+        <section>
+          <h2>Quién lo hizo</h2>
+          <p>{p.credit ?? 'Falta decir quién de vosotros participó y qué hizo. Este aviso solo se ve en el borrador.'}</p>
+          {p.stack && <p class="stack">Hecho con {p.stack.join(', ')}.</p>}
+        </section>
+      )}
     </div>
     <div class="end on-night"><div class="wrap">
       <h2>¿Quieres algo parecido?</h2>
