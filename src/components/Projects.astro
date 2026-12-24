@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { projects } from '../data/projects';
+import { site } from '../data/site';
 import Icon from './Icon.astro';
 ---
 <section id="proyectos" class="band on-night">
@@ -19,6 +20,15 @@ import Icon from './Icon.astro';
           </div>
         </article>
       ))}
+      {site.draft && (
+        <article class="empty">
+          <div class="shot"><p>Falta la captura de Netsy</p></div>
+          <div class="about">
+            <h3>Netsy</h3>
+            <p class="lead">Falta contar qué es y qué hicisteis. Este hueco solo se ve en el borrador.</p>
+          </div>
+        </article>
+      )}
     </div>
   </div>
 </section>
@@ -38,6 +48,7 @@ import Icon from './Icon.astro';
   article:nth-child(even) .shot { grid-column: 5 / -1; }
   article:nth-child(even) .about { grid-column: 1 / 5; grid-row: 1; display: grid; grid-template-columns: 1fr; gap: 1rem; }
   article:nth-child(even) .about > * { grid-column: 1; justify-self: start; }
+  .empty .shot { display: grid; place-items: center; aspect-ratio: 2; border: 2px dashed #7f93b0; border-radius: var(--radius); text-align: center; }
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .shot :global(img) { transform-origin: 50% 100%; animation: stand linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
