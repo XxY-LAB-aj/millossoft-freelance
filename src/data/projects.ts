@@ -12,6 +12,7 @@ export type Project = {
   image: { src: ImageMetadata; alt: string };
   /** Quién lo hizo y dónde: nada de presentar trabajo ajeno como encargo de Millossoft. */
   credit: string;
+  tone: string;
   problem: string;
   solution: string;
   features: string[];
@@ -22,12 +23,13 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'voypati',
-    name: 'Voypati',
+    tone: '#f2845c',
+    name: 'Voy Pa Ti',
     year: '2026',
     kind: 'proyecto',
     summary: 'Tienda en línea, taxi y envíos en una sola plataforma, con paneles internos y apps móviles.',
-    image: { src: voypati, alt: 'Ilustración de un taxi de Voypati junto a una calle de tiendas y un mapa de entregas' },
-    credit: 'Andy Torres, desarrollo full stack y despliegue, dentro del equipo de Voypati.',
+    image: { src: voypati, alt: 'Ilustración de un taxi de Voy Pa Ti junto a una calle de tiendas y un mapa de entregas' },
+    credit: 'Andy Torres, desarrollo full stack y despliegue, dentro del equipo de Voy Pa Ti.',
     problem: 'Pedidos, combos, devoluciones y precios en USD y CUP tenían que cuadrar entre la tienda, los paneles internos y la app móvil.',
     solution: 'Los totales y las reglas de cobro viven en el servidor. Web, paneles y app consultan la misma fuente, así que todos ven el mismo precio.',
     features: [
@@ -42,6 +44,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'maxihabana',
+    tone: '#bde3dd',
     name: 'MaxiHabana',
     year: '2026',
     kind: 'proyecto',
@@ -61,6 +64,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'bankflow',
+    tone: '#7cc4de',
     name: 'BankFlow',
     year: '2025',
     kind: 'demo',

@@ -8,7 +8,9 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "test": "vitest run",
-    "e2e": "node e2e/site.mjs"
+    "e2e": "node e2e/site.mjs",
+    "stills": "node scripts/stills.mjs",
+    "build:preview": "astro build && node scripts/preview.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",
@@ -20,11 +22,12 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",
-    "typescript": "^7.1.2",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }
 }

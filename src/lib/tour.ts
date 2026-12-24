@@ -12,11 +12,11 @@ export type Stop = {
 };
 
 export const STOPS: Stop[] = [
-  { azimuth: 8, polar: 58, distance: 25, focus: 0, background: '#bde3dd', night: 0 },
-  { azimuth: 45, polar: 56, distance: 14.5, focus: 1, background: '#f9d35b', night: 0 },
-  { azimuth: 135, polar: 56, distance: 14.5, focus: 1, background: '#7cc4de', night: 0 },
-  { azimuth: 225, polar: 56, distance: 14.5, focus: 1, background: '#f2845c', night: 0 },
-  { azimuth: 315, polar: 62, distance: 15.5, focus: 1, background: '#12263f', night: 1 },
+  { azimuth: 4, polar: 60, distance: 33, focus: 0, background: '#bde3dd', night: 0 },
+  { azimuth: 45, polar: 56, distance: 26.5, focus: 1, background: '#f9d35b', night: 0 },
+  { azimuth: 135, polar: 56, distance: 26.5, focus: 1, background: '#7cc4de', night: 0 },
+  { azimuth: 225, polar: 56, distance: 26.5, focus: 1, background: '#f2845c', night: 0 },
+  { azimuth: 315, polar: 62, distance: 27, focus: 1, background: '#12263f', night: 1 },
 ];
 
 export type TourState = Stop & { index: number };
@@ -56,3 +56,6 @@ export function tourState(progress: number): TourState {
     night: lerp(a.night, b.night, t),
   };
 }
+
+/** Solo para generar las imágenes fijas: `?parada=2` deja la cámara quieta y centrada. */
+export const fixedStop = () => new URLSearchParams(location.search).get('parada');

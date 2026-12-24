@@ -1,0 +1,48 @@
+---
+import { process } from '../data/process';
+---
+<section id="proceso" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Las cuentas claras, antes de empezar</h2>
+      <p class="lead">Así va un proyecto con nosotros, de la primera llamada al día a día.</p>
+    </div>
+    <div class="slot"><div class="ticket">
+      <p class="top"><strong>Millossoft</strong><span>Tu proyecto</span></p>
+      <ol>
+        {process.map((p) => (
+          <li>
+            <h3>{p.step}</h3>
+            <p>{p.what}</p>
+            <p class="get"><span>Te llevas</span> <strong>{p.get}</strong></p>
+          </li>
+        ))}
+      </ol>
+      <p class="thanks">Gracias por tu confianza</p>
+    </div></div>
+  </div>
+</section>
+<style>
+  #proceso { background: var(--morning); }
+  .wrap { display: grid; grid-template-columns: 5fr 6fr; gap: 3rem clamp(2rem, 6vw, 6rem); align-items: start; }
+  .intro { display: grid; gap: 1.5rem; position: sticky; top: 14vh; }
+  .slot { border-top: 14px solid var(--ink); border-radius: 10px; padding-inline: clamp(0.75rem, 2vw, 1.5rem); overflow: clip; overflow-clip-margin: 0; }
+  .ticket {
+    padding: 2rem clamp(1.25rem, 3vw, 2.5rem) 3.25rem; background: var(--paper);
+    --t: 11px;
+    mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--t) + 1px) no-repeat,
+      conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) bottom / calc(var(--t) * 2) var(--t) repeat-x;
+  }
+  .top { display: flex; justify-content: space-between; padding-bottom: 1.25rem; border-bottom: 2px dashed var(--ink); }
+  li { display: grid; gap: 0.4rem; padding-block: 1.5rem; border-bottom: 1px solid rgb(16 32 58 / 0.18); }
+  li h3 { font-size: 1.5rem; }
+  .get { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 1rem; margin-top: 0.35rem; max-width: none; }
+  .thanks { padding-top: 1.75rem; text-align: center; max-width: none; font-weight: 600; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 821px) {
+      .ticket { animation: print linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    }
+  }
+  @keyframes print { from { transform: translateY(-70%); } to { transform: none; } }
+  @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } .intro { position: static; } }
+</style>

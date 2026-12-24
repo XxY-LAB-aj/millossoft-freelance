@@ -1,0 +1,76 @@
+---
+import '@fontsource-variable/archivo/standard.css';
+import '../styles.css';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import { site } from '../data/site';
+import { whatsappUrl } from '../lib/whatsapp';
+
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex = site.draft } = Astro.props;
+const chat = whatsappUrl(site.whatsapp, 'Hola, Millossoft. Quiero hablar de un proyecto.');
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#bde3dd" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip button" href="#contenido">Saltar al contenido</a>
+    <header class="wrap">
+      <a href="/" aria-label="Millossoft, inicio"><Logo /></a>
+      <nav aria-label="Principal">
+        <a href="/#servicios">Servicios</a>
+        <a href="/#proyectos">Proyectos</a>
+        <a href="/#equipo">Equipo</a>
+        <a href="/#contacto">Contacto</a>
+      </nav>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="on-night">
+      <div class="wrap">
+        <Logo />
+        <p>POS, ERP, CRM y webs a medida.<br />{site.location}</p>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={chat}>{site.whatsapp}</a></p>
+      </div>
+    </footer>
+    <a class="chat" href={chat} data-chat><Icon name="whatsapp" /><span>WhatsApp</span></a>
+    <script>
+      // El botón flotante sobra cuando ya se ve el formulario.
+      const contact = document.querySelector('#contacto');
+      const chat = document.querySelector<HTMLElement>('[data-chat]');
+      if (contact && chat) new IntersectionObserver(([e]) => (chat.inert = e.isIntersecting), { rootMargin: '0px 0px -30% 0px' }).observe(contact);
+    </script>
+  </body>
+</html>
+<style>
+  header { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
+  header a { text-decoration: none; }
+  nav { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem); font-weight: 600; }
+  nav a { padding-block: 0.7rem; }
+  @media (hover: hover) and (pointer: fine) { nav a:hover { text-decoration: underline; } }
+  @media (max-width: 640px) { nav a:not(:nth-child(2)):not(:nth-child(3)) { display: none; } }
+  footer { padding-block: 3.5rem 6.5rem; }
+  footer .wrap { display: grid; grid-template-columns: 2fr 1fr auto; gap: 2rem; align-items: start; }
+  @media (max-width: 760px) { footer .wrap { grid-template-columns: 1fr; } }
+  .chat {
+    position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 20;
+    display: inline-flex; align-items: center; gap: 0.55rem; min-height: 3.25rem; padding: 0 1.15rem;
+    border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 700; text-decoration: none;
+    box-shadow: 0 6px 20px rgb(16 32 58 / 0.22), 0 1px 3px rgb(16 32 58 / 0.2);
+    transition: transform 200ms var(--ease-out), opacity 200ms ease;
+  }
+  .chat :global(svg) { width: 1.5rem; height: 1.5rem; }
+  .chat:active { transform: scale(0.97); }
+  .chat[inert] { opacity: 0; transform: translateY(12px); }
+</style>

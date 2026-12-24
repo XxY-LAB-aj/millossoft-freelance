@@ -1,0 +1,50 @@
+---
+import { services } from '../data/services';
+import { site } from '../data/site';
+import { whatsappUrl } from '../lib/whatsapp';
+import ContactForm from './ContactForm';
+
+const needs = [...services.map((s) => s.name), 'No lo tengo claro'];
+---
+<section id="contacto" class="band">
+  <div class="wrap">
+    <div class="intro">
+      <h2>¿Qué le falta a tu negocio?</h2>
+      <p class="lead">Cuéntanoslo como se lo contarías a un amigo. No hace falta saber de tecnología.</p>
+      <dl>
+        <dt>WhatsApp</dt><dd><a href={whatsappUrl(site.whatsapp)}>{site.whatsapp}</a></dd>
+        <dt>Correo</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+      </dl>
+    </div>
+    <ContactForm client:visible phone={site.whatsapp} needs={needs} />
+  </div>
+</section>
+<style is:global>
+  #contacto { background: var(--dusk); }
+  #contacto .wrap { display: grid; grid-template-columns: 6fr 6fr; gap: 3rem clamp(2rem, 5vw, 5rem); align-items: start; }
+  #contacto .intro { display: grid; gap: 1.5rem; }
+  #contacto dl { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1.5rem; margin-top: 0.5rem; }
+  #contacto dt { font-weight: 700; }
+  #contacto dd { overflow-wrap: anywhere; }
+  .form { display: grid; gap: 1.5rem; padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: 20px; background: var(--paper); }
+  .form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .form div > label, .form legend { display: block; margin-bottom: 0.5rem; padding: 0; font-weight: 700; }
+  .form input:not([type='radio']), .form textarea {
+    display: block; width: 100%; padding: 0.8rem 1rem; border: 2px solid #7b879a; border-radius: 10px;
+    background: #fff; color: var(--ink); font: inherit; caret-color: var(--red); resize: vertical;
+    transition: border-color 160ms ease;
+  }
+  .form :is(input, textarea):focus-visible { border-color: var(--ink); outline: 3px solid var(--noon); outline-offset: 0; border-radius: 10px; }
+  .form [aria-invalid='true'] { border-color: var(--red) !important; }
+  .form ::placeholder { color: #5d687a; opacity: 1; }
+  .form .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .form .chips label { position: relative; margin: 0; font-weight: 600; cursor: pointer; }
+  .form .chips input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .form .chips span { display: grid; place-items: center; min-height: 2.75rem; padding: 0 1rem; border: 2px solid #7b879a; border-radius: 999px; transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-out); }
+  .form .chips input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .form .chips input:focus-visible + span { outline: 3px solid var(--noon); }
+  .form .chips label:active span { transform: scale(0.97); }
+  .form .error { margin-top: 0.4rem; color: var(--red); font-weight: 600; }
+  .form .hint { font-size: 0.95rem; color: #46536a; }
+  @media (max-width: 820px) { #contacto .wrap { grid-template-columns: minmax(0, 1fr); } }
+</style>

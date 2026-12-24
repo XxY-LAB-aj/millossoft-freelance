@@ -1,0 +1,16 @@
+---
+import Icon from '../components/Icon.astro';
+import Base from '../layouts/Base.astro';
+---
+<Base title="Página no encontrada | Millossoft" description="Esta página no existe." noindex>
+  <section><div class="wrap">
+    <h1>Aquí no hay nada en la estantería</h1>
+    <p class="lead">La página que buscas no existe o cambió de sitio.</p>
+    <a class="button" href="/">Volver al inicio<Icon name="arrow" /></a>
+  </div></section>
+</Base>
+<style>
+  section { min-height: 88svh; display: grid; align-items: center; background: var(--noon); padding-block: 7rem 4rem; }
+  .wrap { display: grid; justify-items: start; gap: 1.5rem; }
+  h1 { max-width: 13ch; }
+</style>

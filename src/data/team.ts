@@ -14,7 +14,7 @@ export const team: Member[] = [
   {
     name: 'Andy Torres',
     role: 'Desarrollo full stack y dirección técnica',
-    bio: 'APIs, datos e interfaces que un equipo puede mantener. Ha trabajado en Voypati, Jade Technology Group, Tecopos y Citmatel.',
+    bio: 'APIs, datos e interfaces que un equipo puede mantener. Ha trabajado en Voy Pa Ti, Jade Technology Group, Tecopos y Citmatel.',
     photo: andy,
     links: [
       { label: 'GitHub', href: 'https://github.com/Andywrld' },
